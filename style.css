@@ -1,0 +1,116 @@
+:root {
+  --bg-color: #1a1a1a;
+  --text-color: #ffffff;
+  --accent-color: #ff4757;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Outfit", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.counter {
+  font-size: 4rem;
+  margin: 0 0 20px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s ease;
+}
+
+.kuru-container {
+  position: fixed; /* Fixed to move around screen */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: auto;
+  pointer-events: none; /* Let clicks pass through if needed, but we need to click IMG */
+  z-index: 10;
+}
+
+.kuru-img {
+  max-width: 300px;
+  pointer-events: auto; /* Re-enable clicks on image */
+  cursor: pointer;
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 12px;
+}
+
+/* Button Styling */
+.hidup-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1.5rem;
+  font-family: "Outfit", sans-serif;
+  cursor: pointer;
+  border-radius: 50px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease, background-color 0.2s;
+  margin-top: 20px;
+}
+
+.hidup-btn:active {
+  transform: scale(0.95);
+}
+
+.hidup-btn:hover {
+  background-color: #ff6b81;
+}
+
+/* Animation classes */
+.squish {
+  transform: scale(1.1, 0.9);
+}
+
+.rotate-right {
+  animation: spin-right 0.5s linear;
+}
+
+.rotate-left {
+  animation: spin-left 0.5s linear;
+}
+
+@keyframes spin-right {
+  0% {
+    transform: rotate(0deg) scale(1.1, 0.9);
+  }
+  50% {
+    transform: rotate(180deg) scale(1, 1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1, 1);
+  }
+}
+
+@keyframes spin-left {
+  0% {
+    transform: rotate(0deg) scale(1.1, 0.9);
+  }
+  50% {
+    transform: rotate(-180deg) scale(1, 1);
+  }
+  100% {
+    transform: rotate(-360deg) scale(1, 1);
+  }
+}
